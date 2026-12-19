@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{SHOW}}: call a live radio show hosted by an AI</title>
+<meta name="description" content="Pick a side, give your reason, and answer an earlier caller who disagrees. Today: {{QUESTION}}">
+<meta name="theme-color" content="#e3e2da">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-phase="listening">
+<a class="skip" href="#pick-a">Skip to calling the show</a>
+
+<header class="bar">
+  <p class="name">{{SHOW}}</p>
+  <p class="ears" id="ears" hidden></p>
+  <a class="quiet" href="/calls">Past calls</a>
+  <button class="quiet" id="sound" type="button" aria-pressed="false">Turn the sound on</button>
+</header>
+
+<main>
+  <section class="studio" aria-label="The show">
+    <div class="offer">
+      <h1>Call a live radio show hosted by an AI</h1>
+      <p>Pick a side, give your reason, and answer an earlier caller who disagrees. Everybody listening hears your words read out. It takes about two minutes.</p>
+    </div>
+    <p class="onair" id="onair" role="status"></p>
+
+    <div class="wire">
+      <div class="source" id="source"><img src="/img/radio.webp" width="1100" height="897" alt="An old black radio" fetchpriority="high"></div>
+      <canvas id="voice" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="desk">
+      <div class="turn">
+        <h2 id="question">{{QUESTION}}</h2>
+
+        <div class="act act-listen">
+          <div class="picks">
+            <button class="pick a" id="pick-a" type="button" data-sign="a">{{A}}</button>
+            <button class="pick b" id="pick-b" type="button" data-sign="b">{{B}}</button>
+          </div>
+          <p class="under"><span class="hint" id="hint">Pick a side to call. You can talk or type, with no account.</span> <span class="dial" id="dial" hidden>Or phone <a id="number" href="#"></a>.</span> <button class="quiet" id="ring" type="button">Call without picking</button></p>
+        </div>
+
+        <div class="act act-hold" id="hold">
+          <p class="big" id="place">You are next in the line</p>
+          <p>Somebody is on air. Stay and listen, {{HOST}} will pick you up.</p>
+          <button class="quiet" id="leave" type="button">Leave the line</button>
+        </div>
+
+        <form class="act act-air" id="say" autocomplete="off">
+          <label for="text" id="saylabel">Talk, or type here</label>
+          <div class="field"><input id="text" maxlength="400" enterkeyhint="send" placeholder="Meera from Pune"><button type="submit">Say it</button></div>
+          <div class="tools"><button class="quiet" id="mic" type="button" aria-pressed="false">Microphone off</button><span id="whistles" role="status">The call ends at the cooker’s third whistle</span><button class="quiet" id="hang" type="button">Hang up</button></div>
+        </form>
+
+        <div class="act act-after" id="after">
+          <p class="big" id="verdict"></p>
+          <p id="homework"></p>
+          <div class="picks"><a class="btn" id="mycall" href="/calls">Play your call back</a><button class="btn plain" id="back" type="button">Back to the show</button></div>
+        </div>
+      </div>
+
+      <div class="caption" id="caption">
+        <p class="who" id="who"><span id="whoname">{{HOST}}</span> <span id="whotag"></span></p>
+        <p class="line" id="line">Tuning in.</p>
+        <p class="gloss" id="gloss" lang="en"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="below">
+    <section class="sides" id="sides">
+      <h2>What callers say</h2>
+      <p class="intro" id="examples" hidden>Nobody has called about this one yet. These are examples we wrote, so there is somebody to argue with.</p>
+      <div class="score"><p class="a"><b data-sign="a">{{A}}</b> <span id="count-a"></span></p><p class="b"><b data-sign="b">{{B}}</b> <span id="count-b"></span></p></div>
+      <p class="moved" id="moved" role="status"></p>
+      <div class="two">
+        <div class="side" id="side-a"><h3 data-sign="a">{{A}}</h3><ol id="takes-a"></ol></div>
+        <div class="side" id="side-b"><h3 data-sign="b">{{B}}</h3><ol id="takes-b"></ol></div>
+      </div>
+    </section>
+
+    <section class="sample">
+      <h2>What a call sounds like</h2>
+      <dl>
+        <div class="caller"><dt>Priya from Jaipur</dt><dd>It is a lie. My cousin said five minutes, and then I heard the shower.</dd></div>
+        <div><dt>{{HOST}}, the host</dt><dd>A lie! Good. And you, of course, have never once said, I am just parking, from the shower.</dd></div>
+        <div><dt>{{HOST}}, the host</dt><dd>Harpreet from Amritsar swore it is the opposite. Manners! They said, “five minutes means I have started thinking about my shoes”. What do you say to Harpreet?</dd></div>
+        <div class="caller"><dt>Priya from Jaipur</dt><dd>Think faster, Harpreet.</dd></div>
+        <div><dt>{{HOST}}, the host</dt><dd>This one goes out to your cousin Neha, from Priya.</dd></div>
+      </dl>
+      <p class="intro">Priya is an example caller. The host’s lines are cut from what it really said. {{HOST}} has lunch on the stove while the show is on, and when the pressure cooker has whistled three times, your call is over. Call again another day and {{HOST}} remembers what you told it.</p>
+    </section>
+
+    <section class="out">
+      <div class="send">
+        <img src="/img/garden-1200.webp" width="1200" height="800" alt="A National Panasonic radio cassette player outdoors, on a wall covered in moss" loading="lazy">
+        <div><h2>Dedicate it to somebody</h2><p class="intro">At the end {{HOST}} asks who needs to hear this, and says their name on air. You get a link to the call to send them. Calls are public, so anybody on this site can play them too.</p></div>
+      </div>
+      <div class="past" id="past" hidden>
+        <h3>The last calls</h3>
+        <ol class="tapes" id="tapes"></ol>
+        <p><a class="quiet" href="/calls">All the calls from the last {{DAYS}} days</a></p>
+      </div>
+    </section>
+
+    <section class="kept">
+      <h2>What we keep</h2>
+      <p>When you are on air, everybody with this page open hears your words about <span class="delay">five</span> seconds later. A computer voice reads them out, not yours, because only the text of a call reaches this site. Rude words become a beep, and phone numbers are taken out.</p>
+      <p>The words that went out on air are kept for {{DAYS}} days, and anybody with this site can play the call again in the same computer voice. We also keep your first name, your town, your opinion and who the call was for, until {{DAYS}} days after your last call. We never keep your phone number or your voice.</p>
+      <p><button class="quiet" id="forget" type="button">Forget me</button> <span id="forgot" role="status"></span></p>
+    </section>
+    <footer><p>Photographs by <a href="https://unsplash.com/photos/mZSx0BmjOMg">Ian Talmacs</a> and <a href="https://unsplash.com/photos/GpyLtafx7F0">Naadir Shahul</a> on Unsplash.</p></footer>
+  </div>
+</main>
+
+<dialog id="ask" aria-labelledby="asktitle">
+  <h2 id="asktitle">You are about to go live</h2>
+  <p id="picked" hidden></p>
+  <p>Everybody on this page will hear what you say, about <span class="delay">five</span> seconds later, in a computer voice. The call stays on this site for {{DAYS}} days with your first name on it. Say “forget me” and all of it is gone.</p>
+  <div class="choices">
+    <button class="btn" id="bymic" type="button">Go on air by talking</button>
+    <button class="btn plain" id="bytype" type="button">Go on air by typing</button>
+  </div>
+  <p class="fine" id="micnote">Talking uses your browser’s own speech recognition. In Chrome that means Google turns your voice into text. Only the text comes here.</p>
+  <button class="quiet" id="notnow" type="button">Not now</button>
+</dialog>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
