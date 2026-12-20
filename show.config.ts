@@ -1,10 +1,9 @@
 /**
- * The names are yours to choose. Change them here and they change everywhere:
- * on the site, in what the host says, and on the phone.
- * "The Call-In Show" and "Manju" are plain working names, not final ones.
+ * Change a name here and it changes everywhere: on the site, in what the host
+ * says, and on the phone. Every call ends at the cooker's third whistle.
  */
 export const SHOW = {
-  name: 'The Call-In Show',
+  name: 'Third Whistle',
   host: 'Manju',
   /** How the Hindi voice should say the host's name. */
   hostInHindi: 'मंजू',
