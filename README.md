@@ -1,96 +1,103 @@
-# The Call-In Show
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/hero-still.webp">
+    <img src="docs/hero.webp" alt="Night. A radio stands on the roof of a dark apartment block, and a red ribbon of words comes out of it. One window is lit. Then six more light up, orange or green, with a person in each" width="830">
+  </picture>
+</p>
 
-A live radio show you can phone into. The name is a working title.
+# Third Whistle
 
-Manju runs a housing society in India, and a radio show from its kitchen. She is an AI and says so. There is one question a day with two sides, such as "Is it rude to phone someone without texting first?" You ring, she puts you on air, and everybody with the page open hears the call. You get until the third whistle of the pressure cooker, which is a minute or two.
+A live radio show with an AI host. You call in, pick a side, and everybody listening hears what you said.
 
-Ring again and she remembers you. She brings up what you said last time, reads you the answer another caller left for you, and asks if you did your homework.
+**[Run it on your computer](#run-it)**. It takes a minute and needs no account.
 
-## Try it in one minute
+<sub>This is the story of the night a whole building argued. The building is drawn. The app and the call are real, with a made-up caller called Priya.</sub>
 
-You need Node 25 (22.18 or newer should also work, but only 25.7 was tested). No account, key or phone number is needed.
+## 11:40 pm. One window is lit
 
-- `npm install`
-- `npm start`
-- Open http://localhost:8787 in two windows and turn the sound on in one of them.
-- In the other, press the side you agree with, then talk or type.
-- Five to eight seconds after you speak, the first window hears it. If the broadcast falls behind, it talks a little faster until it has caught up.
+Manju is on the radio. She is an AI, and says so. Tonight's question: you say "five minutes away" and you are still at home. Is that a lie, or is it manners?
 
-There is no build step. Node runs the TypeScript files directly.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/ask-still.webp">
+    <img src="docs/ask.webp" alt="The show on a laptop. Manju’s words come out of the radio as a black ribbon, above two buttons: It’s a lie, and It’s manners" width="830">
+  </picture>
+</p>
 
-## What one call is
+## Priya can't let it go
 
-- Your name, your side and one reason. Manju picks up on the words you used.
-- First whistle. She reads out what an earlier caller on the other side said, and you answer them.
-- Second whistle. Who needs to hear this?
-- Third whistle. She signs off with your dedication, the new score and some homework. Your side moves up by one.
+She presses "It's a lie". The page turns red. Manju wants a reason, and Priya has one: a cousin, and the sound of a shower.
 
-Only one person is on air at a time. Anybody else who rings waits in line and is told their place. Each caller has one vote per question. Ringing again can move it, not double it.
+<p align="center">
+  <img src="docs/phone-1.webp" alt="You are about to go live. Go on air by talking, or by typing" width="250">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/phone-still.webp">
+    <img src="docs/phone.webp" alt="Priya is on air. She types: It’s a lie, because my cousin said five minutes and then I heard the shower" width="250">
+  </picture>
+  <img src="docs/phone-3.webp" alt="After the call: You moved a lie up by one. Her homework is to arrive somewhere early and tell nobody" width="250">
+</p>
 
-When a call has gone out it gets its own page. Anybody can play it back, with the same voices, captions and whistles, or copy the link and send it to the person it was for. `/calls` lists the last 30 days.
+## Seconds later, it fills every kitchen
 
-Between calls the show carries on: recaps, the score, homework, small talk and short tunes.
+This is a stranger's laptop. Red is Priya, black is Manju. Every word has its own shape, drawn from its letters.
 
-## What listeners really hear
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/hear-still.webp">
+    <img src="docs/hear.webp" alt="On a listener’s laptop, Priya’s words come out of the radio in red and Manju answers in black. It says 2 people are listening" width="830">
+  </picture>
+</p>
 
-Conversation Relay gives this server the text of a call, not its sound. So listeners do not hear the caller's real voice. Their browser reads the host's lines in one voice and the caller's words in a clearly different voice, in the order they were said, with captions. How good that sounds depends on the voices installed on the listener's device.
+## The building takes sides
 
-Two things Twilio offers that could carry real sound:
+Manju starts to read out Harpreet, an example caller, who says it's manners: five minutes means "I have started thinking about my shoes". Priya doesn't let her finish. "Think faster, Harpreet."
 
-- Recording. Twilio's documents say a Conversation Relay call can be recorded. A recording is ready after the call, so it is not a live feed. This project does not record calls.
-- Media Streams. These can send a copy of call sound to a server. We found no page that says this works beside Conversation Relay, and we have not tried it, so we do not claim it.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/score-still.webp">
+    <img src="docs/score.webp" alt="Seven windows light up one by one. It’s a lie: Lena, Chidi, Nalini and Priya. It’s manners: Harpreet, Anjum and Owen. The score is 4 to 3" width="830">
+  </picture>
+</p>
 
-## The drawing is the voice
+## Third whistle, lights out
 
-Every shape on the line is one word somebody said. The letters decide the outline: an open "aa" swells, a "t" nearly closes it. It opens as the word is spoken, following the browser's word timing where the voice reports it and an estimate where it does not.
+When Manju's pressure cooker has whistled three times, your call is over. That is where the show got its name. Priya's goes out to her cousin Neha, on a page she can send. If she rings again, Manju will remember her.
+
+<p align="center">
+  <img src="docs/page.webp" alt="Priya called the show. The page has a button to play the call, a button to copy the link, and the words of the call" width="830">
+</p>
 
 ## How it works
 
-- `src/hear.ts` finds a name, a side, a reason and a dedication in what the caller said, in English, Hindi and Hinglish.
-- `src/host.ts` is the host. It is written by hand and decides every step. The same rules run with or without a model.
-- `src/air.ts` is the five second delay. The server holds each line back, so something that is cut never reaches a listener.
-- `src/station.ts` runs the line of callers and the show between calls.
-- `src/call.ts` is one call. A phone call and a browser call use the same messages and the same code.
-- `src/memory.ts` keeps callers, opinions and past calls in one SQLite file, `data/show.db`. It uses the database built into Node, so there is nothing to install.
-- `public/` is the page, in plain JavaScript.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/works-tall.svg">
+    <img src="docs/works.svg" alt="You talk or type, Manju answers, the words wait five seconds in case something must be cut, and then every listener hears them together" width="830">
+  </picture>
+</p>
 
-With `HOST_BRAIN=claude` a model improvises the host's lines inside the same steps. If its first word takes longer than 1.8 seconds, or anything fails, the written line is used.
+Manju's lines are written by hand, and she follows the same rules on every call. An AI model can improvise them instead. [The longer version](docs/how-it-works.md) covers phone calls, safety and what is kept.
 
-## How Twilio is used
+## Run it
 
-- `/voice` answers the call and connects it to Conversation Relay. `/relay` is the live conversation. `/ended` is where Twilio reports the end.
-- Twilio's signature is checked on the web requests and on the live connection.
-- When a caller interrupts, Twilio says how much they heard. The host's line is cut at that word in her memory and on the broadcast too.
-- English and Hindi each have their own language setting and can share one voice.
-- The cooker's whistle is a sound file made by the server and played into the call.
+It was tested with Node 25.7. No account, key or phone number is needed.
 
-To connect a real number, put the server on a public https address, copy `.env.example` to `.env`, fill it in and run `npm start`. Set the number's voice webhook to `/voice` with POST.
+```
+npm install
+npm start
+```
 
-## Safety and privacy
+Open http://localhost:8787 in two windows. Listen in one and call from the other. Run the checks with `npm test`.
 
-- Callers are told at the start that they are on air and what is kept.
-- Rude words become a beep. Phone numbers and similar details are taken out. This is a simple word list and it will miss things.
-- If somebody talks about hurting themselves or an emergency, the call comes off air, waiting lines from it are dropped, helpline numbers are given and nothing is kept.
-- We keep a first name, a town, an opinion and who the call was for, until 30 days after the last call. The words that went out on air are kept for 30 days from the call. Phone numbers are stored only as a keyed hash.
-- The archive is written from what listeners were sent, at the moment they were sent it. A line that was cut, or a call taken off air, is never in it.
-- Say "forget me" on a call, or press "Forget me" on the page. That removes the opinions and the calls, and any line in another person's call that names or quotes you. The database overwrites what it deletes. A caller with a hidden number can only do this during the call, because nothing links them to it later.
-- Talking in the browser uses the browser's own speech recognition. In Chrome that sends your voice to Google. Some browser voices also work online. Typing avoids the first.
+Built with Node, plain JavaScript and SQLite. Real phone calls are set up for Twilio Conversation Relay.
 
-## Tests
+## What has not been tested
 
-- `npm test` runs 69 tests: what the host understands, what she says, the queue, memory, past calls, privacy, the delay, whole phone calls against a pretend Twilio, and two listeners getting the same show in the same order.
-- `npm run typecheck` checks the server and the page.
+- No real phone call has been made yet. The Twilio part was tested against a pretend Twilio.
+- Listeners hear a computer voice read your words, not your own voice.
+- The AI model mode has never run against the real service.
+- Rude words and phone numbers are taken out by simple rules, which will miss some.
 
-## What is not done yet
+## Licence
 
-- No real phone call has been made. Everything about Twilio was tested against a pretend Twilio written from its documents.
-- The model mode has never been run against the real service.
-- The page was checked in headless Chrome only, with pretend voices and a pretend microphone. Nobody has listened to it through real speakers or talked to it through a real microphone.
-- The six callers on each question are examples written by us and are marked as examples. Their votes count in the score.
-- There are three questions so far. A frequent caller will hear some lines again.
-- The show runs as one process on one machine. A restart ends the call that is on.
-- There is no tool yet for a person to take something down while it is on air.
-
-## Pictures
-
-The radio photos are by Ian Talmacs and Naadir Shahul on Unsplash, under the Unsplash licence.
+MIT, see [LICENSE](LICENSE). The radio photos are by Ian Talmacs and Naadir Shahul on Unsplash.
